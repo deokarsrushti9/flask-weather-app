@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flask Weather App</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Flask Weather App</h1>
+    <form method="post" class="search-form">
+      <input type="text" name="city" placeholder="Enter city (e.g., Pune)" value="{{ city }}">
+      <button type="submit">Get Weather</button>
+    </form>
+
+    {% if error %}
+      <div class="card error">{{ error }}</div>
+    {% endif %}
+
+    {% if weather %}
+      <div class="card">
+        <h2>{{ weather.city }}, {{ weather.country }}</h2>
+        <p class="big">{{ weather.temperature }}°C — {{ weather.condition }}</p>
+        <p>Feels like: {{ weather.feels_like }}°C</p>
+        <p>Humidity: {{ weather.humidity }}%</p>
+        <p>Wind speed: {{ weather.wind_speed }} m/s</p>
+      </div>
+    {% else %}
+      <p class="hint">Try searching a city like <strong>Pune</strong>, <strong>Mumbai</strong>, or <strong>Bangalore</strong>.</p>
+    {% endif %}
+
+    <footer>
+      <small>Data from OpenWeatherMap · Built with Flask</small>
+    </footer>
+  </div>
+</body>
+</html>
